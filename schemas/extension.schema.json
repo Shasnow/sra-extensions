@@ -1,0 +1,141 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Shasnow/sra-extensions/schemas/extension.schema.json",
+  "title": "SRA extension manifest",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "identifier",
+    "extension_id",
+    "version",
+    "display",
+    "author",
+    "license",
+    "artifact",
+    "compatibility",
+    "capabilities",
+    "published_at"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "identifier": {
+      "type": "string",
+      "description": "Publisher.Extension，只允许一个点",
+      "pattern": "^[A-Za-z0-9]+(?:_[A-Za-z0-9]+)*\\.[A-Za-z0-9]+(?:_[A-Za-z0-9]+)*$"
+    },
+    "extension_id": {
+      "type": "string",
+      "description": "运行时 @extension 注册的 id",
+      "pattern": "^[A-Za-z][A-Za-z0-9_]*$"
+    },
+    "version": {
+      "type": "string",
+      "description": "不透明版本标签，必须与目录名一致",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._+-]{0,63}$"
+    },
+    "display": {
+      "type": "object",
+      "minProperties": 1,
+      "propertyNames": {
+        "enum": ["zh-CN", "en-US", "ru-RU"]
+      },
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["name"],
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80
+          },
+          "description": {
+            "type": "string",
+            "maxLength": 500
+          }
+        }
+      }
+    },
+    "author": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 80
+    },
+    "license": {
+      "type": "string",
+      "minLength": 1
+    },
+    "homepage": {
+      "type": "string",
+      "format": "uri",
+      "pattern": "^https://"
+    },
+    "artifact": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["url", "sha256", "size"],
+      "properties": {
+        "url": {
+          "type": "string",
+          "format": "uri",
+          "pattern": "^https://"
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "size": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 20971520
+        }
+      }
+    },
+    "compatibility": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["sra", "extension_api"],
+      "properties": {
+        "sra": {
+          "type": "string",
+          "minLength": 1
+        },
+        "extension_api": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "python": {
+          "type": "string",
+          "default": "3.12"
+        }
+      }
+    },
+    "capabilities": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "enum": ["operator", "filesystem", "network", "subprocess", "notification"]
+      }
+    },
+    "python_dependencies": {
+      "type": "array",
+      "description": "必须为空；依赖请随包 vendor",
+      "maxItems": 0,
+      "items": {
+        "type": "string"
+      },
+      "default": []
+    },
+    "release_notes": {
+      "type": "string",
+      "maxLength": 2000
+    },
+    "published_at": {
+      "type": "string",
+      "format": "date-time"
+    }
+  }
+}

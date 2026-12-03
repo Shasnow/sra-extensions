@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "identifier": "Example.Extension",
+  "extension_id": "ExampleExtension",
+  "version": "1.0.0",
+  "display": {
+    "zh-CN": {
+      "name": "示例扩展",
+      "description": "替换为扩展简介"
+    },
+    "en-US": {
+      "name": "Example Extension",
+      "description": "Replace with a short description"
+    }
+  },
+  "author": "Example",
+  "license": "MIT",
+  "homepage": "https://github.com/Example/Extension",
+  "artifact": {
+    "url": "https://github.com/Example/Extension/releases/download/1.0.0/Example.Extension-1.0.0.zip",
+    "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "size": 1024
+  },
+  "compatibility": {
+    "sra": ">=2.24.1,<3.0.0",
+    "extension_api": 1,
+    "python": "3.12"
+  },
+  "capabilities": ["operator"],
+  "python_dependencies": [],
+  "release_notes": "首个版本。",
+  "published_at": "2026-01-01T00:00:00Z"
+}

@@ -1,0 +1,50 @@
+name: Validate manifests
+
+on:
+  pull_request:
+    paths:
+      - "manifests/**"
+      - "schemas/**"
+      - "scripts/**"
+      - "reserved-ids.json"
+
+permissions:
+  contents: read
+  pull-requests: write
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: pip install jsonschema
+
+      - name: Fetch base branch
+        run: git fetch origin "${{ github.base_ref }}:refs/remotes/origin/${{ github.base_ref }}"
+
+      - name: Validate changed manifests
+        id: validate
+        run: python scripts/validate.py --changed
+
+      - name: Update labels
+        if: always() && github.event.pull_request.head.repo.full_name == github.repository
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh pr edit "${{ github.event.number }}" \
+            --remove-label "Validation-Passed" \
+            --remove-label "Validation-Failed" || true
+          if [ "${{ steps.validate.outcome }}" = "success" ]; then
+            gh pr edit "${{ github.event.number }}" --add-label "Validation-Passed"
+          else
+            gh pr edit "${{ github.event.number }}" --add-label "Validation-Failed"
+          fi
