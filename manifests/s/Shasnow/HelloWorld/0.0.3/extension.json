@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "identifier": "Example.HelloWorld",
-  "version": "0.0.2",
+  "identifier": "Shasnow.HelloWorld",
+  "version": "0.0.3",
   "display": {
     "zh-CN": {
       "name": "Hello World 示例扩展",
@@ -15,12 +15,12 @@
   "author": "Shasnow",
   "license": "AGPLv3",
   "artifact": {
-    "url": "https://github.com/Shasnow/sra-extension-helloworld/releases/download/v0.0.2/Example.HelloWorld-0.0.2.zip",
-    "sha256": "6f7a2143df2f9a968df100cd879ee3daf5b0cc34e02a0f2a415a9d27b15605a0",
-    "size": 2399
+    "url": "https://github.com/Shasnow/sra-extension-helloworld/releases/download/v0.0.3/Shasnow.HelloWorld-0.0.3.zip",
+    "sha256": "1f99dff7ff37354768645604785d823333067396393cbac3ec2498d72216aaf3",
+    "size": 2280
   },
   "compatibility": {
-    "sra": ">=2.28.0,<3.0.0",
+    "sra": ">2.27.2,<3.0.0",
     "extension_api": 1,
     "python": "3.12"
   },
@@ -29,5 +29,6 @@
   ],
   "python_dependencies": [],
   "release_notes": "",
-  "published_at": "2026-12-04T02:52:42Z"
+  "published_at": "2026-12-04T03:26:16Z",
+  "homepage": "https://github.com/Shasnow/sra-extension-helloworld"
 }
