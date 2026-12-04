@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "identifier": "Example.HelloWorld",
+  "version": "0.0.2",
+  "display": {
+    "zh-CN": {
+      "name": "Hello World 示例扩展",
+      "description": "演示 SRA 扩展仓库模板"
+    },
+    "en-US": {
+      "name": "Hello World Example",
+      "description": "A minimal SRA extension repository template"
+    }
+  },
+  "author": "Shasnow",
+  "license": "AGPLv3",
+  "artifact": {
+    "url": "https://github.com/Shasnow/sra-extension-helloworld/releases/download/v0.0.2/Example.HelloWorld-0.0.2.zip",
+    "sha256": "6f7a2143df2f9a968df100cd879ee3daf5b0cc34e02a0f2a415a9d27b15605a0",
+    "size": 2399
+  },
+  "compatibility": {
+    "sra": ">=2.28.0,<3.0.0",
+    "extension_api": 1,
+    "python": "3.12"
+  },
+  "capabilities": [
+    "operator"
+  ],
+  "python_dependencies": [],
+  "release_notes": "",
+  "published_at": "2026-12-04T02:52:42Z"
+}

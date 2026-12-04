@@ -394,7 +394,7 @@ def main() -> int:
     parser.add_argument("--name", help="zh-CN 显示名，默认使用 identifier")
     parser.add_argument("--description", default="", help="zh-CN 简介")
     parser.add_argument("--homepage")
-    parser.add_argument("--sra", default=">=2.24.1,<3.0.0", help="PEP 440 版本范围")
+    parser.add_argument("--sra", default=">=2.28.0,<3.0.0", help="PEP 440 版本范围")
     parser.add_argument("--extension-api", type=int, default=1)
     parser.add_argument("--python", default="3.12")
     parser.add_argument("--capabilities", default="operator", help="逗号分隔")
