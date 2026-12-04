@@ -28,7 +28,7 @@ version    = 1.0.0
 
 ## 提交扩展
 
-1. 在作者仓库完成开发（可从 [`templates/extension-repo/`](templates/extension-repo/) 开始），发布**不可变** Release，准备 zip 直链；
+1. 在作者仓库完成开发（可从 [`sra-extension-helloworld`](https://github.com/Shasnow/sra-extension-helloworld) 开始），发布**不可变** Release，准备 zip 直链；
 2. 生成清单草稿（推荐交互式，按提示逐项填写）：
 
    ```bash
