@@ -7,7 +7,7 @@ StarRailAssistant（SRA）的扩展索引仓库。
 ## 仓库结构
 
 ```text
-manifests/<首字母>/<Publisher>/<Extension>/<Version>/extension.json
+manifests/<identifier 首字符小写>/<Publisher>/<Extension>/<Version>/extension.json
 schemas/extension.schema.json
 reserved-ids.json
 scripts/validate.py
@@ -15,9 +15,10 @@ scripts/generate_index.py
 scripts/submit.py
 scripts/upload_r2.py
 templates/extension.json
+templates/extension-repo/          # 扩展仓库模板（示例代码 + 发布工作流）
 ```
 
-`manifests/` 的路径由清单里的 `identifier` 决定：
+`manifests/` 的路径由清单里的 `identifier` 决定，首字符目录一律小写：
 
 ```text
 identifier = Shasnow.HelloWorld
@@ -27,8 +28,15 @@ version    = 1.0.0
 
 ## 提交扩展
 
-1. 在作者仓库完成开发，发布**不可变** Release，准备 zip 直链；
-2. 生成清单草稿：
+1. 在作者仓库完成开发（可从 [`templates/extension-repo/`](templates/extension-repo/) 开始），发布**不可变** Release，准备 zip 直链；
+2. 生成清单草稿（推荐交互式，按提示逐项填写）：
+
+   ```bash
+   python scripts/submit.py --interactive
+   ```
+
+   脚本会下载产物、计算 sha256/大小，并从压缩包内的 `extension.json` 推断可用的默认值。
+   也可以一次性传参：
 
    ```bash
    python scripts/submit.py \
@@ -61,14 +69,6 @@ python scripts/validate.py manifests/.../extension.json --skip-download
 # 生成索引
 python scripts/generate_index.py --output dist/index.json
 ```
-
-## 发布
-
-合并到 `main` 后，`publish-index.yml` 会重新生成 `dist/index.json` 并上传到 R2。需要仓库 Secrets：
-
-- `R2_ACCOUNT_ID`
-- `R2_API_TOKEN`
-- `R2_BUCKET`
 
 ## 安全
 

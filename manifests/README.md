@@ -3,7 +3,7 @@
 每个扩展版本一个目录：
 
 ```text
-manifests/<首字母>/<Publisher>/<Extension>/<Version>/extension.json
+manifests/<identifier 首字符小写>/<Publisher>/<Extension>/<Version>/extension.json
 ```
 
 新增版本请参考 [CONTRIBUTING.md](../CONTRIBUTING.md)，不要修改已经合并的版本目录。
