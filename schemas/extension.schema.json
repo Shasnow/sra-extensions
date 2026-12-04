@@ -7,7 +7,6 @@
   "required": [
     "schema_version",
     "identifier",
-    "extension_id",
     "version",
     "display",
     "author",
@@ -25,11 +24,6 @@
       "type": "string",
       "description": "Publisher.Extension，只允许一个点",
       "pattern": "^[A-Za-z0-9]+(?:_[A-Za-z0-9]+)*\\.[A-Za-z0-9]+(?:_[A-Za-z0-9]+)*$"
-    },
-    "extension_id": {
-      "type": "string",
-      "description": "运行时 @extension 注册的 id",
-      "pattern": "^[A-Za-z][A-Za-z0-9_]*$"
     },
     "version": {
       "type": "string",

@@ -30,7 +30,6 @@ def build_index() -> dict:
             identifier,
             {
                 "identifier": identifier,
-                "extension_id": manifest["extension_id"],
                 "display": {},
                 "author": manifest.get("author", ""),
                 "capabilities": manifest.get("capabilities", []),
@@ -38,7 +37,6 @@ def build_index() -> dict:
             },
         )
         displays.setdefault(identifier, {})[version] = manifest.get("display", {})
-        entry["extension_id"] = manifest["extension_id"]
         entry["author"] = manifest.get("author", "")
         entry["capabilities"] = manifest.get("capabilities", [])
         entry["versions"][version] = {

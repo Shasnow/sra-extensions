@@ -26,7 +26,6 @@ from pathlib import Path, PurePosixPath
 ROOT = Path(__file__).resolve().parents[1]
 MANIFEST_DIR = ROOT / "manifests"
 SCHEMA_PATH = ROOT / "schemas" / "extension.schema.json"
-RESERVED_IDS_PATH = ROOT / "reserved-ids.json"
 
 MAX_ARCHIVE_BYTES = 20 * 1024 * 1024
 MAX_UNCOMPRESSED_BYTES = 100 * 1024 * 1024
@@ -161,7 +160,7 @@ def check_archive(data: bytes, manifest: dict) -> None:
             inner = json.loads(archive.read(inner_path).decode("utf-8"))
         except (json.JSONDecodeError, UnicodeDecodeError) as exc:
             raise ValidationError(f"{inner_path} 不是合法 JSON") from exc
-        for field in ("identifier", "version", "extension_id"):
+        for field in ("identifier", "version"):
             if inner.get(field) != manifest.get(field):
                 raise ValidationError(
                     f"{inner_path} 的 {field} 与仓库清单不一致: "
@@ -208,30 +207,18 @@ def changed_manifests() -> list[Path]:
     raise ValidationError("无法计算变更清单，请在 PR 中先 fetch 目标分支，或直接传入路径")
 
 
-def validate_one(path: Path, data: dict, all_manifests: dict[Path, dict], reserved_ids: set[str],
+def validate_one(path: Path, data: dict, all_manifests: dict[Path, dict],
                  skip_download: bool) -> None:
     check_schema(data)
 
     identifier = data["identifier"]
     version = data["version"]
-    extension_id = data["extension_id"]
 
     if not IDENTIFIER_RE.match(identifier):
         raise ValidationError(f"identifier 格式非法: {identifier!r}")
     if not VERSION_RE.match(version):
         raise ValidationError(f"version 格式非法: {version!r}")
     check_path(path, identifier, version)
-
-    if extension_id in reserved_ids:
-        raise ValidationError(f"extension_id 与内置扩展冲突: {extension_id}")
-
-    for other_path, other in all_manifests.items():
-        if other_path == path:
-            continue
-        if other.get("extension_id") == extension_id and other.get("identifier") != identifier:
-            raise ValidationError(
-                f"extension_id {extension_id} 已被 {other.get('identifier')} 使用"
-            )
 
     current_time = parse_timestamp(data["published_at"])
     siblings = [
@@ -266,7 +253,6 @@ def main() -> int:
     args = parser.parse_args()
 
     try:
-        reserved = set(load_json(RESERVED_IDS_PATH).get("ids", []))
         all_manifests = collect_manifests()
 
         if args.paths:
@@ -286,7 +272,7 @@ def main() -> int:
         for path in targets:
             try:
                 data = all_manifests.get(path) or load_json(path)
-                validate_one(path, data, all_manifests, reserved, args.skip_download)
+                validate_one(path, data, all_manifests, args.skip_download)
                 log(f"[OK] {path.resolve().relative_to(ROOT).as_posix()}")
             except ValidationError as exc:
                 failures += 1

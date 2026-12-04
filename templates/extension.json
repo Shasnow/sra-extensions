@@ -1,7 +1,6 @@
 {
   "schema_version": 1,
   "identifier": "Example.Extension",
-  "extension_id": "ExampleExtension",
   "version": "1.0.0",
   "display": {
     "zh-CN": {

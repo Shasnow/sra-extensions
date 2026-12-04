@@ -42,7 +42,6 @@ version    = 1.0.0
    python scripts/submit.py \
      --url https://github.com/<owner>/<repo>/releases/download/<tag>/<file>.zip \
      --identifier <Publisher>.<Extension> \
-     --extension-id <ExtensionId> \
      --version <version> \
      --author <author> \
      --license <SPDX> \

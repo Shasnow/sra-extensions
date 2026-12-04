@@ -13,13 +13,12 @@ manifests/<identifier 首字符小写>/<Publisher>/<Extension>/<Version>/extensi
 | 字段 | 规则 |
 |---|---|
 | `identifier` | `Publisher.Extension`，只允许一个点；每段 `[A-Za-z0-9]+(_[A-Za-z0-9]+)*` |
-| `extension_id` | 与代码中 `@extension` 注册的 id 完全一致；不得与 `reserved-ids.json` 冲突 |
 | `version` | `[A-Za-z0-9][A-Za-z0-9._+-]{0,63}`，必须与目录名一致 |
 | 安装目录 | `extensions/<identifier>/`，由客户端创建 |
 
 ### 清单必填字段
 
-- `identifier`、`extension_id`、`version`
+- `identifier`、`version`
 - `display`（至少 `zh-CN`）
 - `author`、`license`
 - `artifact.url`（HTTPS）、`artifact.sha256`、`artifact.size`
@@ -33,7 +32,7 @@ manifests/<identifier 首字符小写>/<Publisher>/<Extension>/<Version>/extensi
 
 - zip 体积 ≤ 20 MB，解压后 ≤ 100 MB，文件数 ≤ 5000；
 - zip 内只有一个顶层目录，名字必须等于 `identifier`；
-- 顶层目录内必须包含 `extension.json`，其中 `identifier`/`version`/`extension_id` 与仓库清单一致；
+- 顶层目录内必须包含 `extension.json`，其中 `identifier`/`version` 与仓库清单一致；
 - 不允许绝对路径、`..`、符号链接；
 - 不允许 `.exe`、`.dll`、`.pyd`、`.pyc`、`.so`、`.dylib` 和 `__pycache__`；
 - 包内引用自己的子模块请使用相对导入（`from . import helper`）；
@@ -49,7 +48,6 @@ manifests/<identifier 首字符小写>/<Publisher>/<Extension>/<Version>/extensi
 
 - [ ] 版本目录是新增的，没有修改旧版本
 - [ ] `sha256` 和 `size` 与产物一致
-- [ ] `extension_id` 与代码一致，且没有占用内置 id
 - [ ] `display` 至少包含 `zh-CN`
 - [ ] `capabilities` 如实声明
 - [ ] 升级时 `published_at` 不早于上一版本
@@ -59,7 +57,7 @@ manifests/<identifier 首字符小写>/<Publisher>/<Extension>/<Version>/extensi
 
 - 新扩展需要人工审核；
 - 已有扩展的新版本，在发布者一致、权限未扩张、校验通过时可以自动合并；
-- 权限扩张、`extension_id` 变更、发布者变更必须人工审核。
+- 权限扩张、`identifier` 变更、发布者变更必须人工审核。
 
 ## 下架
 

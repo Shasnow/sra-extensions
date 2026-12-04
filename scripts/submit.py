@@ -8,7 +8,6 @@
     python scripts/submit.py \
       --url https://github.com/owner/repo/releases/download/1.0.0/Extension.zip \
       --identifier Example.Extension \
-      --extension-id ExampleExtension \
       --version 1.0.0 \
       --author Example \
       --license MIT \
@@ -34,7 +33,6 @@ ROOT = Path(__file__).resolve().parents[1]
 MANIFEST_DIR = ROOT / "manifests"
 MAX_ARCHIVE_BYTES = 20 * 1024 * 1024
 IDENTIFIER_RE = re.compile(r"^[A-Za-z0-9]+(?:_[A-Za-z0-9]+)*\.[A-Za-z0-9]+(?:_[A-Za-z0-9]+)*$")
-EXTENSION_ID_RE = re.compile(r"^[A-Za-z][A-Za-z0-9_]*$")
 VERSION_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._+-]{0,63}$")
 
 CAPABILITIES = ("operator", "filesystem", "network", "subprocess", "notification")
@@ -91,7 +89,7 @@ def inspect_archive(data: bytes) -> dict[str, str]:
             return result
         if not isinstance(manifest, dict):
             return result
-        for key in ("identifier", "extension_id", "version", "author", "license"):
+        for key in ("identifier", "version", "author", "license"):
             value = manifest.get(key)
             if isinstance(value, str) and value.strip():
                 result[key] = value.strip()
@@ -116,14 +114,6 @@ def version_from_url(url: str) -> str:
     return value if VERSION_RE.match(value) else ""
 
 
-def derive_extension_id(identifier: str) -> str:
-    part = identifier.split(".", 1)[-1]
-    cleaned = re.sub(r"[^A-Za-z0-9_]", "", part)
-    if not cleaned or not cleaned[0].isalpha():
-        cleaned = f"Ext{cleaned}"
-    return cleaned
-
-
 # ── 输入校验 ──
 
 def check_https(value: str) -> str | None:
@@ -132,10 +122,6 @@ def check_https(value: str) -> str | None:
 
 def check_identifier(value: str) -> str | None:
     return None if IDENTIFIER_RE.match(value) else "格式应为 Publisher.Extension"
-
-
-def check_extension_id(value: str) -> str | None:
-    return None if EXTENSION_ID_RE.match(value) else "需以字母开头，只包含字母、数字和下划线"
 
 
 def check_version(value: str) -> str | None:
@@ -218,10 +204,6 @@ def collect_interactive(args: argparse.Namespace) -> dict:
     identifier = ask("扩展标识 Publisher.Extension",
                      args.identifier or guess.get("identifier", ""),
                      required=True, checker=check_identifier)
-    extension_id = ask("运行时扩展 id（@extension 注册名）",
-                       args.extension_id or guess.get("extension_id")
-                       or derive_extension_id(identifier),
-                       required=True, checker=check_extension_id)
     version = ask("版本标签",
                   args.version or guess.get("version") or version_from_url(url),
                   required=True, checker=check_version)
@@ -254,7 +236,6 @@ def collect_interactive(args: argparse.Namespace) -> dict:
     return {
         "url": url,
         "identifier": identifier,
-        "extension_id": extension_id,
         "version": version,
         "author": author,
         "license": license_id,
@@ -282,7 +263,7 @@ def collect_interactive(args: argparse.Namespace) -> dict:
 def collect_arguments(args: argparse.Namespace) -> dict:
     required = (
         ("--url", args.url), ("--identifier", args.identifier),
-        ("--extension-id", args.extension_id), ("--version", args.version),
+        ("--version", args.version),
         ("--author", args.author), ("--license", args.license),
     )
     missing = [flag for flag, value in required if not value]
@@ -290,7 +271,6 @@ def collect_arguments(args: argparse.Namespace) -> dict:
         raise SystemExit(f"[ERROR] 缺少参数: {', '.join(missing)}")
 
     for value, checker in ((args.url, check_https), (args.identifier, check_identifier),
-                           (args.extension_id, check_extension_id),
                            (args.version, check_version)):
         message = checker(value)
         if message:
@@ -313,7 +293,6 @@ def collect_arguments(args: argparse.Namespace) -> dict:
     return {
         "url": args.url,
         "identifier": args.identifier,
-        "extension_id": args.extension_id,
         "version": args.version,
         "author": args.author,
         "license": args.license,
@@ -348,7 +327,6 @@ def build_manifest(values: dict) -> dict:
     manifest = {
         "schema_version": 1,
         "identifier": values["identifier"],
-        "extension_id": values["extension_id"],
         "version": values["version"],
         "display": display,
         "author": values["author"],
@@ -409,8 +387,7 @@ def main() -> int:
     parser.add_argument("-i", "--interactive", action="store_true",
                         help="交互式逐项填写（推荐首次使用）")
     parser.add_argument("--url", help="产物 HTTPS 直链")
-    parser.add_argument("--identifier", help="Publisher.Extension")
-    parser.add_argument("--extension-id", help="运行时 @extension id")
+    parser.add_argument("--identifier", help="Publisher.Extension，同时作为运行时 id")
     parser.add_argument("--version")
     parser.add_argument("--author")
     parser.add_argument("--license", help="SPDX 标识")
